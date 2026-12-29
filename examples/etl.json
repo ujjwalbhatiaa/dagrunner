@@ -1,0 +1,9 @@
+{
+  "name": "etl-demo",
+  "tasks": [
+    {"name": "extract",   "command": ["python3", "-c", "print('extracted 1000 rows')"]},
+    {"name": "clean",     "command": ["python3", "-c", "print('cleaned')"], "depends_on": ["extract"], "retries": 2, "retry_delay": 0.2},
+    {"name": "enrich",    "command": ["python3", "-c", "print('enriched')"], "depends_on": ["extract"]},
+    {"name": "load",      "command": ["python3", "-c", "print('loaded')"], "depends_on": ["clean", "enrich"], "timeout": 10}
+  ]
+}
